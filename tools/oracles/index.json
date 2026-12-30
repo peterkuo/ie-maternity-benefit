@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ie-maternity-benefit",
+  "cases": [
+    {
+      "id": "ie-01-std-mat-2026-20pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-Ch9",
+        "SWA-2025",
+        "SW19-2026",
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "2026 Standard 26w Maternity Benefit @ €299/wk: 26×299=€7,774.00 gross; 20% PAYE=€1,554.80; Net=€6,219.20; €0 USC/PRSI; RPN SRCOP −€15,548/yr, Credit −€3,109.60/yr"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "A",
+        "paidLast12Months": "52",
+        "paidSinceStart": "104",
+        "paidOrCreditedRTY": "52",
+        "paidRTY": "52",
+        "paidRTYMinus1": "52",
+        "paidClassSRTY": "0",
+        "classSFormerEmployee": "0",
+        "deemedParentsPrsi": "0",
+        "maternityWeeks": "26",
+        "isPremature": "0",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "0",
+        "unpaidMaternityWeeks": "0",
+        "parentsWeeks": "0",
+        "marginalTaxRatePct": "20",
+        "normalWeeklyGrossEur": "900.00",
+        "topUpWeeks": "0",
+        "topUpTargetPct": "100",
+        "partnerPrsiEligible": "1",
+        "partnerPaternityWeeks": "2",
+        "partnerParentsWeeks": "9",
+        "partnerTaxRatePct": "20"
+      },
+      "expected": {
+        "weeklyRateCents": "29900",
+        "primaryPrsiEligible": true,
+        "p1TotalPaidWeeks": "26",
+        "totalGrossDspCents": "777400",
+        "totalIncomeTaxOnDspCents": "155480",
+        "totalNetDspCents": "621920",
+        "uscPrsiOnDspCents": "0",
+        "rpnAnnualSrcopReductionCents": "1554800",
+        "rpnAnnualTaxCreditReductionCents": "310960"
+      }
+    },
+    {
+      "id": "ie-02-std-mat-2026-0pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-Ch9",
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "2026 26w Maternity Benefit @ 0% marginal tax (sheltered by unused tax credits): €7,774.00 gross = €7,774.00 net"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "A",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "totalGrossDspCents": "777400",
+        "totalIncomeTaxOnDspCents": "0",
+        "totalNetDspCents": "777400",
+        "p1WeeklyNetDspCents": "29900"
+      }
+    },
+    {
+      "id": "ie-03-mat-40pct-topup-100",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-Ch9",
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "2026 26w Maternity @ 40% PAYE + Employer Top-Up to 100% of €1,200/wk: DSP €7,774 (tax €3,109.60, net €4,664.40) + Top-Up 26×€901=€23,426 = €31,200 combined gross"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "A",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "40",
+        "normalWeeklyGrossEur": "1200.00",
+        "topUpWeeks": "26",
+        "topUpTargetPct": "100"
+      },
+      "expected": {
+        "totalGrossDspCents": "777400",
+        "totalIncomeTaxOnDspCents": "310960",
+        "totalNetDspCents": "466440",
+        "employerTopUpWeeklyCents": "90100",
+        "employerTopUpTotalGrossCents": "2342600",
+        "combinedGrossWithTopUpCents": "3120000"
+      }
+    },
+    {
+      "id": "ie-04-premature-6w-2d-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8",
+        "SWA-2017-s15",
+        "SW19-2026"
+      ],
+      "derivation": [
+        "2026 Premature +6w 2d: 32×€299=€9,568.00 + round10c(2×€299/6)=€99.70 = €9,667.70 gross; 20% PAYE=€1,933.54; Net=€7,734.16"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "A",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "6",
+        "prematureExtraDays": "2",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "p1TotalPaidWeeks": "32",
+        "p1PrematureDays": "2",
+        "p1SubWeekDspCents": "9970",
+        "totalGrossDspCents": "966770",
+        "totalIncomeTaxOnDspCents": "193354",
+        "totalNetDspCents": "773416"
+      }
+    },
+    {
+      "id": "ie-05-subweek-1d-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2026 1d = round10c(299/6=49.8333) = €49.80; total €7,823.80"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "1",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "4980",
+        "totalGrossDspCents": "782380"
+      }
+    },
+    {
+      "id": "ie-06-subweek-3d-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2026 3d = 299/2 = €149.50; total €7,923.50"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "3",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "14950",
+        "totalGrossDspCents": "792350"
+      }
+    },
+    {
+      "id": "ie-07-subweek-4d-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2026 4d = round10c(1196/6=199.3333) = €199.30; total €7,973.30"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "4",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "19930",
+        "totalGrossDspCents": "797330"
+      }
+    },
+    {
+      "id": "ie-08-subweek-5d-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2026 5d = round10c(1495/6=249.1667) = €249.20; total €8,023.20"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "5",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "24920",
+        "totalGrossDspCents": "802320"
+      }
+    },
+    {
+      "id": "ie-09-subweek-1d-2025",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2025",
+      "evaluationDate": "2025-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8",
+        "SWA-2024"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2025 (€289/wk) 1d = round10c(289/6=48.1667) = €48.20; total €7,562.20"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "1",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "weeklyRateCents": "28900",
+        "p1SubWeekDspCents": "4820",
+        "totalGrossDspCents": "756220"
+      }
+    },
+    {
+      "id": "ie-10-subweek-4d-2025",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2025",
+      "evaluationDate": "2025-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8",
+        "SWA-2024"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2025 (€289/wk) 4d = round10c(1156/6=192.6667) = €192.70; total €7,706.70"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "4",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "19270",
+        "totalGrossDspCents": "770670"
+      }
+    },
+    {
+      "id": "ie-11-subweek-1d-2027",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2027",
+      "evaluationDate": "2027-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8",
+        "SWB-2026-Signed-2026-12-23"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2027 (€309/wk) 1d = 309/6 = €51.50; total €8,085.50"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "1",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "weeklyRateCents": "30900",
+        "p1SubWeekDspCents": "5150",
+        "totalGrossDspCents": "808550"
+      }
+    },
+    {
+      "id": "ie-12-subweek-5d-2027",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2027",
+      "evaluationDate": "2027-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s47-8",
+        "SWB-2026-Signed-2026-12-23"
+      ],
+      "derivation": [
+        "SWCA §47(8) nearest €0.10: 2027 (€309/wk) 5d = 1545/6 = €257.50; total €8,291.50"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "isPremature": "1",
+        "prematureExtraWeeks": "0",
+        "prematureExtraDays": "5",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "p1SubWeekDspCents": "25750",
+        "totalGrossDspCents": "829150"
+      }
+    },
+    {
+      "id": "ie-13-paternity-parents-class-s-40pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PLBA-2016",
+        "PLBA-2019",
+        "SWMPA-2023-s7",
+        "Revenue-Self-Assessment"
+      ],
+      "derivation": [
+        "2026 Class S Self-Employed (52w) Paternity 2w + Parent's 9w = 11w×€299 = €3,289 gross; 40% Self-Assessment IT = €1,315.60; Net €1,973.40; RPN €0"
+      ],
+      "input": {
+        "schemeMode": "paternity",
+        "prsiClass": "S",
+        "paidClassSRTY": "52",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "40"
+      },
+      "expected": {
+        "primaryPrsiEligible": true,
+        "p1TotalPaidWeeks": "11",
+        "totalGrossDspCents": "328900",
+        "totalIncomeTaxOnDspCents": "131560",
+        "totalNetDspCents": "197340",
+        "rpnAnnualSrcopReductionCents": "0",
+        "rpnAnnualTaxCreditReductionCents": "0"
+      }
+    },
+    {
+      "id": "ie-14-paternity-only-2w-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PLBA-2016-s6"
+      ],
+      "derivation": [
+        "2026 Paternity Benefit 2w @ €299 = €598.00 gross; 20% PAYE = €119.60; Net = €478.40"
+      ],
+      "input": {
+        "schemeMode": "paternity",
+        "prsiClass": "A",
+        "parentsWeeks": "0",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "p1PaternityWeeks": "2",
+        "p1TotalPaidWeeks": "2",
+        "totalGrossDspCents": "59800",
+        "totalIncomeTaxOnDspCents": "11960",
+        "totalNetDspCents": "47840"
+      }
+    },
+    {
+      "id": "ie-15-parents-only-9w-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PLBA-2019",
+        "SWMPA-2023-s7"
+      ],
+      "derivation": [
+        "2026 Parent's Benefit 9w @ €299 = €2,691.00 gross; 20% PAYE = €538.20; Net = €2,152.80"
+      ],
+      "input": {
+        "schemeMode": "parents",
+        "prsiClass": "A",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "p1ParentsWeeks": "9",
+        "p1TotalPaidWeeks": "9",
+        "totalGrossDspCents": "269100",
+        "totalIncomeTaxOnDspCents": "53820",
+        "totalNetDspCents": "215280"
+      }
+    },
+    {
+      "id": "ie-16-parents-deemed-61h",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PLBA-2019-s29-61H"
+      ],
+      "derivation": [
+        "2026 Parent's Benefit 9w qualified via §61H deemed PRSI despite failing direct employee routes: €2,691.00 gross, €2,152.80 net"
+      ],
+      "input": {
+        "schemeMode": "parents",
+        "prsiClass": "A",
+        "paidLast12Months": "10",
+        "paidSinceStart": "10",
+        "paidOrCreditedRTY": "0",
+        "paidRTY": "0",
+        "paidRTYMinus1": "0",
+        "deemedParentsPrsi": "1",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "directPrsiEligible": false,
+        "parentsPrsiEligible": true,
+        "primaryPrsiEligible": true,
+        "totalGrossDspCents": "269100",
+        "totalIncomeTaxOnDspCents": "53820",
+        "totalNetDspCents": "215280"
+      }
+    },
+    {
+      "id": "ie-17-class-s-former-employee-s48",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48",
+        "PLBA-2016-s31"
+      ],
+      "derivation": [
+        "2026 Class S (<52w) qualifying via prior employee E3 record (30+30 >= 26+26) under SWCA §48: €7,774.00"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "S",
+        "paidClassSRTY": "20",
+        "classSFormerEmployee": "1",
+        "paidLast12Months": "10",
+        "paidSinceStart": "20",
+        "paidOrCreditedRTY": "20",
+        "paidRTY": "30",
+        "paidRTYMinus1": "30",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryPrsiEligible": true,
+        "totalGrossDspCents": "777400",
+        "totalNetDspCents": "777400"
+      }
+    },
+    {
+      "id": "ie-18-household-46w-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-Ch9",
+        "PLBA-2016",
+        "SWMPA-2023-s7"
+      ],
+      "derivation": [
+        "2026 Two-Parent Household 46 person-weeks (P1 35w €10,465 + P2 11w €3,289 = €13,754 gross; 20% IT €2,750.80; Net €11,003.20)"
+      ],
+      "input": {
+        "schemeMode": "household",
+        "maternityWeeks": "26",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "20",
+        "partnerPrsiEligible": "1",
+        "partnerPaternityWeeks": "2",
+        "partnerParentsWeeks": "9",
+        "partnerTaxRatePct": "20"
+      },
+      "expected": {
+        "p1TotalPaidWeeks": "35",
+        "p2TotalPaidWeeks": "11",
+        "householdPersonWeeks": "46",
+        "p1GrossDspCents": "1046500",
+        "p2GrossDspCents": "328900",
+        "totalGrossDspCents": "1375400",
+        "totalIncomeTaxOnDspCents": "275080",
+        "totalNetDspCents": "1100320"
+      }
+    },
+    {
+      "id": "ie-19-household-mixed-tax-20-40",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "2026 Household P1 @ 20% (€2,093.00) + P2 @ 40% (€1,315.60) = €3,408.60 IT; Net = €10,345.40"
+      ],
+      "input": {
+        "schemeMode": "household",
+        "maternityWeeks": "26",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "20",
+        "partnerPrsiEligible": "1",
+        "partnerPaternityWeeks": "2",
+        "partnerParentsWeeks": "9",
+        "partnerTaxRatePct": "40"
+      },
+      "expected": {
+        "totalGrossDspCents": "1375400",
+        "p1IncomeTaxOnDspCents": "209300",
+        "p2IncomeTaxOnDspCents": "131560",
+        "totalIncomeTaxOnDspCents": "340860",
+        "totalNetDspCents": "1034540"
+      }
+    },
+    {
+      "id": "ie-20-household-partner-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "2026 Household with Partner PRSI ineligible: P2 = €0, Total = P1 35w €10,465 gross / €8,372 net"
+      ],
+      "input": {
+        "schemeMode": "household",
+        "maternityWeeks": "26",
+        "parentsWeeks": "9",
+        "marginalTaxRatePct": "20",
+        "partnerPrsiEligible": "0",
+        "partnerPaternityWeeks": "2",
+        "partnerParentsWeeks": "9",
+        "partnerTaxRatePct": "20"
+      },
+      "expected": {
+        "p2GrossDspCents": "0",
+        "totalGrossDspCents": "1046500",
+        "totalNetDspCents": "837200"
+      }
+    },
+    {
+      "id": "ie-21-prsi-emp-route-e2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "Employee Class E qualifying solely via Route E2 (39w career + 39w RTY)"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "E",
+        "paidLast12Months": "20",
+        "paidSinceStart": "39",
+        "paidOrCreditedRTY": "39",
+        "paidRTY": "10",
+        "paidRTYMinus1": "0",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "primaryPrsiEligible": true,
+        "totalGrossDspCents": "777400"
+      }
+    },
+    {
+      "id": "ie-22-prsi-emp-route-e3",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "Employee Class H qualifying solely via Route E3 (26w RTY + 26w RTY-1)"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "H",
+        "paidLast12Months": "10",
+        "paidSinceStart": "20",
+        "paidOrCreditedRTY": "20",
+        "paidRTY": "26",
+        "paidRTYMinus1": "26",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "primaryPrsiEligible": true,
+        "totalGrossDspCents": "777400"
+      }
+    },
+    {
+      "id": "ie-23-prsi-emp-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "Employee failing E1 (38<39), E2 (38<39), E3 (25+25<26+26) -> €0 DSP & €0 RPN"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "A",
+        "paidLast12Months": "38",
+        "paidSinceStart": "38",
+        "paidOrCreditedRTY": "38",
+        "paidRTY": "25",
+        "paidRTYMinus1": "25",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "primaryPrsiEligible": false,
+        "totalGrossDspCents": "0",
+        "totalIncomeTaxOnDspCents": "0",
+        "totalNetDspCents": "0",
+        "rpnAnnualSrcopReductionCents": "0"
+      }
+    },
+    {
+      "id": "ie-24-prsi-class-s-51-fail",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "Class S with 51 weeks (<52) and no former-employee flag -> €0 DSP"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "S",
+        "paidClassSRTY": "51",
+        "classSFormerEmployee": "0",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "primaryPrsiEligible": false,
+        "totalGrossDspCents": "0"
+      }
+    },
+    {
+      "id": "ie-25-prsi-non-qualifying-class",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SWCA-2005-s48"
+      ],
+      "derivation": [
+        "Non-qualifying PRSI class (B/C/D/J/K/M) -> €0 DSP"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "prsiClass": "none",
+        "paidLast12Months": "52",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "primaryPrsiEligible": false,
+        "totalGrossDspCents": "0"
+      }
+    },
+    {
+      "id": "ie-26-rate-2025-historical",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2025",
+      "evaluationDate": "2026-01-04",
+      "sourceRefs": [
+        "SWA-2024"
+      ],
+      "derivation": [
+        "2025 Historical Rate (€289/wk, last day 2026-01-04): 26×€289 = €7,514.00 gross; 20% IT €1,502.80; Net €6,011.20"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "weeklyRateCents": "28900",
+        "totalGrossDspCents": "751400",
+        "totalIncomeTaxOnDspCents": "150280",
+        "totalNetDspCents": "601120",
+        "rpnAnnualSrcopReductionCents": "1502800",
+        "rpnAnnualTaxCreditReductionCents": "300560"
+      }
+    },
+    {
+      "id": "ie-27-rate-2026-exact-monday",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-01-05",
+      "sourceRefs": [
+        "SWA-2025",
+        "SW19-2026"
+      ],
+      "derivation": [
+        "Exact 2026 uprating Monday 2026-01-05 (€299/wk): 26×€299 = €7,774.00"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "weeklyRateCents": "29900",
+        "totalGrossDspCents": "777400"
+      }
+    },
+    {
+      "id": "ie-28-rate-2027-exact-monday",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2027",
+      "evaluationDate": "2027-01-04",
+      "sourceRefs": [
+        "SWB-2026-Signed-2026-12-23"
+      ],
+      "derivation": [
+        "Exact 2027 uprating Monday 2027-01-04 (€309/wk): 26×€309 = €8,034.00 gross; 20% IT €1,606.80; Net €6,427.20"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "weeklyRateCents": "30900",
+        "totalGrossDspCents": "803400",
+        "totalIncomeTaxOnDspCents": "160680",
+        "totalNetDspCents": "642720",
+        "rpnAnnualSrcopReductionCents": "1606800",
+        "rpnAnnualTaxCreditReductionCents": "321360"
+      }
+    },
+    {
+      "id": "ie-29-topup-80pct-partial-12w",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "12w Employer Top-Up to 80% of €1,000/wk (€800 target − €299 DSP = €501/wk × 12 = €6,012.00; combined €13,786.00)"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "normalWeeklyGrossEur": "1000.00",
+        "topUpWeeks": "12",
+        "topUpTargetPct": "80",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "employerTopUpWeeklyCents": "50100",
+        "employerTopUpTotalGrossCents": "601200",
+        "combinedGrossWithTopUpCents": "1378600"
+      }
+    },
+    {
+      "id": "ie-30-topup-below-dsp-floor-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "Employer Top-Up target €250/wk < €299/wk DSP -> €0.00 employer top-up"
+      ],
+      "input": {
+        "schemeMode": "maternity",
+        "maternityWeeks": "26",
+        "normalWeeklyGrossEur": "250.00",
+        "topUpWeeks": "10",
+        "topUpTargetPct": "100",
+        "marginalTaxRatePct": "0"
+      },
+      "expected": {
+        "employerTopUpWeeklyCents": "0",
+        "employerTopUpTotalGrossCents": "0",
+        "combinedGrossWithTopUpCents": "777400"
+      }
+    },
+    {
+      "id": "ie-31-mixed-direct-fail-deemed-parents-topup",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dsp-family-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "PLBA-2019-s29-61H",
+        "Revenue-Maternity-Tax"
+      ],
+      "derivation": [
+        "Class A direct PRSI fails, Paternity 2w (€0 DSP, 2×€900=€1,800 top-up) + Parent's 9w via §61H deemed PRSI (€2,691 DSP, 9×€601=€5,409 top-up) -> Total Top-Up €7,209, Combined Gross €9,900"
+      ],
+      "input": {
+        "schemeMode": "paternity",
+        "prsiClass": "A",
+        "paidLast12Months": "10",
+        "paidSinceStart": "10",
+        "paidOrCreditedRTY": "0",
+        "paidRTY": "0",
+        "paidRTYMinus1": "0",
+        "deemedParentsPrsi": "1",
+        "parentsWeeks": "9",
+        "normalWeeklyGrossEur": "900.00",
+        "topUpWeeks": "11",
+        "topUpTargetPct": "100",
+        "marginalTaxRatePct": "20"
+      },
+      "expected": {
+        "directPrsiEligible": false,
+        "parentsPrsiEligible": true,
+        "totalGrossDspCents": "269100",
+        "employerTopUpTotalGrossCents": "720900",
+        "combinedGrossWithTopUpCents": "990000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "5000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "extra": [
+        [
+          "1200.00",
+          120000
+        ],
+        [
+          "900.50",
+          90050
+        ],
+        [
+          "1,200.00",
+          null
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "IE-DSP-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..50,000.00)"
+    },
+    "fields": {
+      "normalWeeklyGrossField": {
+        "field": "normalWeeklyGrossEur",
+        "outputId": "combinedGrossWithTopUpCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "900.00",
+          777400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Employer normal weekly gross salary accepts 0.00..50,000.00 EUR"
+      },
+      "maternityWeeksField": {
+        "field": "maternityWeeks",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "26",
+          777400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "27",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ],
+          [
+            "-1",
+            null
+          ]
+        ],
+        "basis": "SWCA 2005 Part 2 Ch. 9: Standard Maternity Benefit accepts integer 1..26 weeks"
+      },
+      "parentsWeeksField": {
+        "field": "parentsWeeks",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "9",
+          1046500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "10",
+            null
+          ],
+          [
+            "4.5",
+            null
+          ]
+        ],
+        "basis": "Social Welfare (Misc. Provisions) Act 2023 §7: Parent's Benefit accepts integer 0..9 weeks per parent"
+      },
+      "unpaidMaternityWeeksField": {
+        "field": "unpaidMaternityWeeks",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          777400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "17",
+            null
+          ],
+          [
+            "8.5",
+            null
+          ]
+        ],
+        "basis": "Maternity Protection Acts: Unpaid additional maternity leave accepts integer 0..16 weeks"
+      },
+      "paidLast12MonthsField": {
+        "field": "paidLast12Months",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "52",
+          777400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "53",
+            null
+          ],
+          [
+            "39.5",
+            null
+          ]
+        ],
+        "basis": "SWCA 2005 §48: Paid PRSI weeks in last 12 months accepts integer 0..52"
+      },
+      "paidClassSRTYField": {
+        "field": "paidClassSRTY",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          777400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "53",
+            null
+          ],
+          [
+            "52.5",
+            null
+          ]
+        ],
+        "basis": "SWCA 2005 §48: Paid Class S PRSI weeks accepts integer 0..52"
+      },
+      "topUpWeeksField": {
+        "field": "topUpWeeks",
+        "outputId": "employerTopUpTotalGrossCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "27",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ]
+        ],
+        "basis": "Employer policy top-up weeks strictly bounded by Parent 1 paid DSP weeks (zero silent clamping)"
+      },
+      "topUpTargetPctField": {
+        "field": "topUpTargetPct",
+        "outputId": "employerTopUpTotalGrossCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "101",
+            null
+          ],
+          [
+            "50.5",
+            null
+          ]
+        ],
+        "basis": "Employer policy top-up target percentage accepts integer 0..100"
+      },
+      "schemeModeEnumField": {
+        "field": "schemeMode",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "maternity",
+          777400
+        ],
+        "cases": [
+          [
+            "adoptive",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Benefit scheme mode enum accepts maternity, paternity, parents, household"
+      },
+      "prsiClassEnumField": {
+        "field": "prsiClass",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "A",
+          777400
+        ],
+        "cases": [
+          [
+            "Z",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "SWCA 2005 PRSI class enum accepts A, E, H, S, none"
+      }
+    },
+    "boundaries": {
+      "prsiE1Cliff": {
+        "field": "paidLast12Months",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "paidLast12Months": "38",
+            "paidSinceStart": "38",
+            "paidOrCreditedRTY": "38",
+            "paidRTY": "25",
+            "paidRTYMinus1": "25"
+          },
+          0
+        ],
+        "at": [
+          {
+            "paidLast12Months": "39",
+            "paidSinceStart": "38",
+            "paidOrCreditedRTY": "38",
+            "paidRTY": "25",
+            "paidRTYMinus1": "25"
+          },
+          777400
+        ],
+        "after": [
+          {
+            "paidLast12Months": "40",
+            "paidSinceStart": "38",
+            "paidOrCreditedRTY": "38",
+            "paidRTY": "25",
+            "paidRTYMinus1": "25"
+          },
+          777400
+        ],
+        "basis": "SWCA 2005 §48: Employee PRSI Route E1 39-week cliff (38 fail -> €0, 39 pass -> €7,774.00)"
+      },
+      "prsiClassSCliff": {
+        "field": "paidClassSRTY",
+        "outputId": "totalGrossDspCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "prsiClass": "S",
+            "paidClassSRTY": "51",
+            "classSFormerEmployee": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "prsiClass": "S",
+            "paidClassSRTY": "52",
+            "classSFormerEmployee": "0"
+          },
+          777400
+        ],
+        "after": [
+          {
+            "prsiClass": "S",
+            "paidClassSRTY": "52",
+            "classSFormerEmployee": "1"
+          },
+          777400
+        ],
+        "basis": "SWCA 2005 §48: Self-Employed Class S 52-week cliff (51 fail -> €0, 52 pass -> €7,774.00)"
+      },
+      "uprating2026Monday": {
+        "field": "evaluationDate",
+        "outputId": "weeklyRateCents",
+        "before": [
+          {
+            "evaluationDate": "2026-01-04"
+          },
+          28900
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-01-05"
+          },
+          29900
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-01-06"
+          },
+          29900
+        ],
+        "basis": "Social Welfare Act 2025 & Budget 2026: Weekly rate uprates from €289 to €299 on Monday 2026-01-05"
+      },
+      "uprating2027Monday": {
+        "field": "evaluationDate",
+        "outputId": "weeklyRateCents",
+        "before": [
+          {
+            "evaluationDate": "2027-01-03"
+          },
+          29900
+        ],
+        "at": [
+          {
+            "evaluationDate": "2027-01-04"
+          },
+          30900
+        ],
+        "after": [
+          {
+            "evaluationDate": "2027-01-05"
+          },
+          30900
+        ],
+        "basis": "Social Welfare Bill 2026 (signed 2026-12-23): Weekly rate uprates from €299 to €309 on Monday 2027-01-04"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IE-DSP-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..50,000.00)",
+      "regional": true
+    },
+    "normalWeeklyGrossField": {
+      "kind": "field",
+      "basis": "Employer normal weekly gross salary accepts 0.00..50,000.00 EUR",
+      "regional": true
+    },
+    "maternityWeeksField": {
+      "kind": "field",
+      "basis": "SWCA 2005 Part 2 Ch. 9: Standard Maternity Benefit accepts integer 1..26 weeks",
+      "regional": true
+    },
+    "parentsWeeksField": {
+      "kind": "field",
+      "basis": "Social Welfare (Misc. Provisions) Act 2023 §7: Parent's Benefit accepts integer 0..9 weeks per parent",
+      "regional": true
+    },
+    "unpaidMaternityWeeksField": {
+      "kind": "field",
+      "basis": "Maternity Protection Acts: Unpaid additional maternity leave accepts integer 0..16 weeks",
+      "regional": true
+    },
+    "paidLast12MonthsField": {
+      "kind": "field",
+      "basis": "SWCA 2005 §48: Paid PRSI weeks in last 12 months accepts integer 0..52",
+      "regional": true
+    },
+    "paidClassSRTYField": {
+      "kind": "field",
+      "basis": "SWCA 2005 §48: Paid Class S PRSI weeks accepts integer 0..52",
+      "regional": true
+    },
+    "topUpWeeksField": {
+      "kind": "field",
+      "basis": "Employer policy top-up weeks strictly bounded by Parent 1 paid DSP weeks (zero silent clamping)",
+      "regional": true
+    },
+    "topUpTargetPctField": {
+      "kind": "field",
+      "basis": "Employer policy top-up target percentage accepts integer 0..100",
+      "regional": true
+    },
+    "schemeModeEnumField": {
+      "kind": "field",
+      "basis": "Benefit scheme mode enum accepts maternity, paternity, parents, household",
+      "regional": true
+    },
+    "prsiClassEnumField": {
+      "kind": "field",
+      "basis": "SWCA 2005 PRSI class enum accepts A, E, H, S, none",
+      "regional": true
+    },
+    "prsiE1Cliff": {
+      "kind": "boundary",
+      "basis": "SWCA 2005 §48: Employee PRSI Route E1 39-week cliff (38 fail -> €0, 39 pass -> €7,774.00)",
+      "regional": true
+    },
+    "prsiClassSCliff": {
+      "kind": "boundary",
+      "basis": "SWCA 2005 §48: Self-Employed Class S 52-week cliff (51 fail -> €0, 52 pass -> €7,774.00)",
+      "regional": true
+    },
+    "uprating2026Monday": {
+      "kind": "boundary",
+      "basis": "Social Welfare Act 2025 & Budget 2026: Weekly rate uprates from €289 to €299 on Monday 2026-01-05",
+      "regional": true
+    },
+    "uprating2027Monday": {
+      "kind": "boundary",
+      "basis": "Social Welfare Bill 2026 (signed 2026-12-23): Weekly rate uprates from €299 to €309 on Monday 2027-01-04",
+      "regional": true
+    }
+  }
+}

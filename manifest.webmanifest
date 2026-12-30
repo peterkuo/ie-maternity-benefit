@@ -1,0 +1,14 @@
+{
+  "name": "Ireland Maternity, Paternity & Parent's Benefit Calculator (2026)",
+  "short_name": "IE Maternity Benefit",
+  "description": "Ireland 2026 Maternity Benefit (26w), Paternity Benefit (2w) & Parent's Benefit (9w/parent) at €299/wk (vs 2025 €289 & 2027 €309), PRSI Class A/E/H/S & §61H, SWCA §47(8) premature €0.10 rounding, Revenue PAYE/USC/PRSI & employer top-up offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

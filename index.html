@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-region="IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Ireland 2026 Maternity Benefit (26w), Paternity Benefit (2w) &amp; Parent's Benefit (9w/parent) at €299/wk (vs 2025 €289 &amp; 2027 €309), SWCA §47(8) premature €0.10 rounding, PRSI Class A/E/H/S &amp; §61H, Revenue PAYE/RPN (USC &amp; PRSI exempt) &amp; employer top-up — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ireland Maternity, Paternity &amp; Parent's Benefit Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt Ireland 2026 DSP family benefits (€299/wk eff. 5 Jan 2026; 2027 €309/wk eff. 4 Jan 2027) with PRSI gates, premature extension, Revenue PAYE/RPN vs Self-Assessment &amp; employer top-up offline.">
+  <title>Ireland Maternity, Paternity &amp; Parent’s Benefit</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="IE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.5 0-6 2.7-6 6.2V13l-2 2v1h16v-1l-2-2V9.2C18 5.7 15.5 3 12 3Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+          <strong id="appTitle" data-text="appTitle">Ireland Maternity, Paternity &amp; Parent’s Benefit</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">IE · 2026 €299/wk</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Budget 2027 increases Maternity, Paternity &amp; Parent’s Benefit from €299/wk to €309/wk effective 4 January 2027 (Social Welfare Bill 2026 signed 23 Dec 2026). Select 2027 above or verify latest rates on gov.ie.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Total Net DSP Benefit (After Est. Income Tax · €0 USC/PRSI)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">PRSI Qualified · DSP Eligible</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">€6,219.20</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">€7,774.00 gross DSP − €1,554.80 est. PAYE (20%) · €0.00 USC/PRSI</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Gross DSP</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="barGrossVal" class="bar-val num accent-text" dir="ltr">€7,774.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTaxLabel">Est. PAYE/IT</span>
+            <div class="bar-track"><span id="barTaxFill" class="bar-fill is-warn" style="width:20%"></span></div>
+            <strong id="barTaxVal" class="bar-val num" dir="ltr">€1,554.80</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Net DSP</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net" style="width:80%"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">€6,219.20</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTopUpLabel">Employer Top-Up</span>
+            <div class="bar-track"><span id="barTopUpFill" class="bar-fill is-info" style="width:0%"></span></div>
+            <strong id="barTopUpVal" class="bar-val num" dir="ltr">€0.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWeeklyLabel">Weekly DSP (Gross → Net)</span>
+            <strong id="weeklyOut" class="num accent-text" dir="ltr">€299.00 → €239.20</strong>
+            <small id="weeklySub" class="cell-sub num" dir="ltr">−€59.80/wk est. PAYE · €0 USC/PRSI</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWeeksLabel">Paid Leave Duration</span>
+            <strong id="weeksOut" class="num accent-text" dir="ltr">26 weeks</strong>
+            <small id="weeksSub" class="cell-sub num" dir="ltr">156 Mon–Sat days · 0w unpaid</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRpnLabel">Revenue RPN / Tax Channel</span>
+            <strong id="rpnOut" class="num" dir="ltr">−€3,109.60/yr credits</strong>
+            <small id="rpnSub" class="cell-sub num" dir="ltr">SRCOP −€15,548/yr (Week 1 RPN)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTopUpLabel">Employer Top-Up (Policy)</span>
+            <strong id="topUpOut" class="num" dir="ltr">€0.00</strong>
+            <small id="topUpSub" class="cell-sub num" dir="ltr">Optional employer policy</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Statutory PRSI, Revenue Tax &amp; Rate Breakdown</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active Rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td>PRSI Gate &amp; Pathway</td>
+                <td id="prsiRouteOut" class="num" dir="ltr">Class A · Route E1 (≥39w / 12m)</td>
+              </tr>
+              <tr>
+                <td>Premature Sub-Week (§47(8))</td>
+                <td id="subWeekOut" class="num" dir="ltr">None (€0.00)</td>
+              </tr>
+              <tr>
+                <td>Tax &amp; USC / PRSI Split</td>
+                <td id="taxSplitOut" class="num" dir="ltr">DSP: PAYE only (€0 USC/PRSI) · Top-Up: €0.00</td>
+              </tr>
+              <tr>
+                <td>Budget Rate Comparison</td>
+                <td id="yearDeltaOut" class="num" dir="ltr">2026 €299/wk (+€10 vs 2025 €289 · 2027 €309)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy Summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Benefit Scheme, PRSI, Tax &amp; Employer Policy</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetStdBtn" type="button" class="chip-btn is-active" data-text="presetStd">26w Mat · 20%</button>
+          <button id="presetTopUpBtn" type="button" class="chip-btn" data-text="presetTopUp">40% + Top-Up</button>
+          <button id="presetPrematureBtn" type="button" class="chip-btn" data-text="presetPremature">Premature +6w 2d</button>
+          <button id="presetHouseholdBtn" type="button" class="chip-btn" data-text="presetHousehold">Household 46w</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="rateYearLabel">Fixed Rate Year (Budget)</span>
+            <select id="benefitYearIn">
+              <option value="2026" selected data-text="rateYear2026">2026 (€299/wk · eff. 5 Jan 2026)</option>
+              <option value="2025" data-text="rateYear2025">2025 (€289/wk · historical)</option>
+              <option value="2027" data-text="rateYear2027">2027 (€309/wk · eff. 4 Jan 2027)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="schemeModeLabel">Benefit Scheme / Plan</span>
+            <select id="schemeModeIn">
+              <option value="maternity" selected data-text="schemeMaternity">Maternity Benefit (26w + optional Parent’s)</option>
+              <option value="paternity" data-text="schemePaternity">Paternity Benefit (2w + optional Parent’s)</option>
+              <option value="parents" data-text="schemeParents">Parent’s Benefit Only (1–9w)</option>
+              <option value="household" data-text="schemeHousehold">Two-Parent Household Plan (up to 46w)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="prsiClassLabel">PRSI Contribution Class</span>
+            <select id="prsiClassIn">
+              <option value="A" selected data-text="prsiA">Class A — Standard Employee</option>
+              <option value="E" data-text="prsiE">Class E — Minister of Religion</option>
+              <option value="H" data-text="prsiH">Class H — Defence Forces</option>
+              <option value="S" data-text="prsiS">Class S — Self-Employed</option>
+              <option value="none" data-text="prsiNone">Other / Non-Qualifying (B/C/D/J/K/M)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="taxRateLabel">Marginal Income Tax Rate (PAYE / IT)</span>
+            <select id="marginalTaxRateIn">
+              <option value="0" data-text="tax0">0% (Covered by unused Tax Credits)</option>
+              <option value="20" selected data-text="tax20">20% Standard Rate (up to €44,000 single SRCOP)</option>
+              <option value="40" data-text="tax40">40% Higher Rate (above SRCOP)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="matWeeksLabel">Standard Maternity Weeks (1–26)</span>
+            <input id="maternityWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="26" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="parentsWeeksLabel">Parent’s Benefit Weeks (0–9 · within 104w)</span>
+            <input id="parentsWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="unpaidMatLabel">Unpaid Additional Maternity (0–16w)</span>
+            <input id="unpaidMaternityWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="prematureFlagLabel">Premature Birth Extension (2017 Act §15)?</span>
+            <select id="isPrematureIn">
+              <option value="0" selected data-text="noOption">No</option>
+              <option value="1" data-text="yesOption">Yes (born before EDD week − 2w)</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="prematureDetails" class="sub-panel">
+          <summary data-text="prematureSectionTitle">Premature Baby Extension (SWCA §47(8) €0.10 Rounding)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="prematureWeeksLabel">Extra Premature Weeks (0–20)</span>
+              <input id="prematureExtraWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="prematureDaysLabel">Extra Mon–Sat Benefit Days (0–5)</span>
+              <input id="prematureExtraDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="topUpDetails" class="sub-panel">
+          <summary data-text="topUpSectionTitle">Employer Top-Up Policy (Optional · Non-Statutory)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field span-2">
+              <span data-text="normalGrossLabel">Normal Weekly Gross Salary (€/wk)</span>
+              <input id="normalWeeklyGrossIn" type="text" inputmode="decimal" autocomplete="off" value="900.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpWeeksLabel">Employer Top-Up Weeks (0–55)</span>
+              <input id="topUpWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpPctLabel">Employer Top-Up Target (% of Gross)</span>
+              <input id="topUpTargetPctIn" type="text" inputmode="numeric" autocomplete="off" value="100" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="prsiDetails" class="sub-panel">
+          <summary data-text="prsiSectionTitle">PRSI Contribution Record &amp; Pathways (§48 / §61H)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="paid12Label">Paid PRSI Weeks in Last 12 Months (≥39 E1)</span>
+              <input id="paidLast12MonthsIn" type="text" inputmode="numeric" autocomplete="off" value="52" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="paidStartLabel">Paid PRSI Weeks Since Starting Work (≥39 E2)</span>
+              <input id="paidSinceStartIn" type="text" inputmode="numeric" autocomplete="off" value="104" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="paidCredRtyLabel">Paid/Credited in RTY or RTY+1 (≥39 E2)</span>
+              <input id="paidOrCreditedRTYIn" type="text" inputmode="numeric" autocomplete="off" value="52" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="paidRtyLabel">Paid PRSI Weeks in RTY (≥26 E3)</span>
+              <input id="paidRTYIn" type="text" inputmode="numeric" autocomplete="off" value="52" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="paidRtyPrevLabel">Paid PRSI Weeks in RTY−1 (≥26 E3)</span>
+              <input id="paidRTYMinus1In" type="text" inputmode="numeric" autocomplete="off" value="52" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="paidClassSLabel">Paid Class S Weeks in RTY/±1 (≥52 S1–S3)</span>
+              <input id="paidClassSRTYIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="formerEmpLabel">Class S Former-Employee Record (§48)?</span>
+              <select id="classSFormerEmployeeIn">
+                <option value="0" selected data-text="noOption">No</option>
+                <option value="1" data-text="yesOption">Yes (use prior employee PRSI)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="deemedParentsLabel">Deemed Parent’s PRSI (§61H same child)?</span>
+              <select id="deemedParentsPrsiIn">
+                <option value="0" selected data-text="noOption">No</option>
+                <option value="1" data-text="yesOption">Yes (qualified via Mat/Pat/Adoptive)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details id="partnerDetails" class="sub-panel">
+          <summary data-text="partnerSectionTitle">Partner (Parent 2) — Household Plan</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="partnerEligLabel">Partner PRSI Eligible?</span>
+              <select id="partnerPrsiEligibleIn">
+                <option value="1" selected data-text="yesOption">Yes</option>
+                <option value="0" data-text="noOption">No</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="partnerPatLabel">Partner Paternity Benefit Weeks</span>
+              <select id="partnerPaternityWeeksIn">
+                <option value="2" selected data-text="partnerPat2">2 weeks (within 26w start window)</option>
+                <option value="0" data-text="partnerPat0">0 weeks (not taking Paternity)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="partnerParentsLabel">Partner Parent’s Benefit Weeks (0–9)</span>
+              <input id="partnerParentsWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="9" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="partnerTaxLabel">Partner Marginal Income Tax Rate</span>
+              <select id="partnerTaxRateIn">
+                <option value="0" data-text="tax0">0% (Unused Tax Credits)</option>
+                <option value="20" selected data-text="tax20">20% Standard Rate</option>
+                <option value="40" data-text="tax40">40% Higher Rate</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Fixed-rate-year scenario estimator (2025 €289 · 2026 €299 · 2027 €309). DSP family benefits are EXEMPT from USC and PRSI, and SUBJECT to Income Tax (PAYE Week 1 RPN for employees; Self-Assessment Form 11 for Class S). Standard personal rate only — excludes dependant-adjusted Illness Benefit comparison (€254 + IQA + Child Support Payment) and cross-year January Monday rate splits.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Undo</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Help, Official Irish Sources &amp; Privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Official Ireland Primary Statutory Sources</h3>
+        <p data-text="sourcesBody">Social Welfare Consolidation Act 2005 Part 2 Ch. 9 (Maternity Benefit, §47(8) nearest €0.10 sub-week rounding, §48 PRSI), Ch. 11A (Paternity Benefit, 2016 Act §6 &amp; §31), Ch. 11B (Parent’s Benefit, 2019 Act §29 / §61H deemed PRSI, 2021 Act §15 104-week window, 2023 Act §7 9 weeks eff. 1 Aug 2024); Social Welfare Act 2017 §15 (premature baseline: end of EDD week minus 2w); Social Welfare Act 2024 (€289/wk), Social Welfare Act 2025 &amp; SW19 2026 (€299/wk eff. 5 Jan 2026), Social Welfare Bill 2026 signed 23 Dec 2026 (€309/wk eff. 4 Jan 2027); Revenue.ie Taxation of Maternity/Paternity/Parent’s Benefit.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Statutory Rules vs Employer Policy</h3>
+        <p data-text="assumptionsBody">All calculations use exact BigInt euro cents. Sub-week premature days (1–5 Mon–Sat days) round once to the nearest €0.10 (€0.05 up) per SWCA §47(8). DSP benefits are exempt from USC &amp; PRSI and taxable for Income Tax. PAYE employees receive Week 1 RPN annualised SRCOP (−€15,548/yr) and Tax Credit (−€3,109.60/yr; Revenue displays €3,109) reductions in Year 1; Class S self-employed pay via Self-Assessment. Employer top-up is non-statutory and subject to PAYE + USC + PRSI.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Save inputs on this device (off by default)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Save on this device</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Update app</button>
+        <p data-text="browserUpdates">The app checks for updates when online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="ie-maternity-benefit-offline.html" data-text="downloadOffline">Download offline HTML</a>
+        <p data-text="downloadHelp">Save a single self-contained HTML file that works offline.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ie-maternity-benefit" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
