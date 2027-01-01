@@ -203,7 +203,7 @@ test('LAW_META & Europe/Dublin reviewDue boundary + directory/preview/offline/sw
 
   const off = read('offline.html');
   assert.equal(off, offlineHTML(), 'Rebuild offline.html with node tools/offline.mjs');
-  assert.ok(fixedHTML(off, 'v001', read('LICENSE')).includes('ie-maternity-benefit'));
+  assert.ok(fixedHTML(off, 'v002', read('LICENSE')).includes('ie-maternity-benefit'));
 
   const files = new Set();
   const selfObj = { registration: { scope: 'https://example.org/ie-maternity-benefit/' }, addEventListener() {} };

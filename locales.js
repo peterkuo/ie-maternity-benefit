@@ -124,7 +124,8 @@ const messages = {
     errTopUpRequiresEmp: 'Employer top-up applies only to PAYE employees (PRSI Class A, E, or H).',
     errTopUpExceedsPaid: 'Employer top-up weeks cannot exceed Parent 1 total paid DSP weeks.',
     errConflictYearDate: 'Selected Benefit Year conflicts with explicit evaluationDate.',
-    moreAppsAria: 'All TaiOne WebApps'
+    moreAppsAria: 'All TaiOne WebApps',
+    shareApp: "Share this app"
   }
 };
 
